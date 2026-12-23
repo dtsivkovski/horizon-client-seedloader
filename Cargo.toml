@@ -1,6 +1,6 @@
 [package]
 name = "client-seed-loader"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "Client-side Horizon mod: generate far terrain (LODs) on servers from a known seed."
