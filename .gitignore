@@ -2,3 +2,5 @@
 /.horizon
 /mod.wasm
 /.ai
+minisign.pub
+*.key

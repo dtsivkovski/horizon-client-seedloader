@@ -6,6 +6,15 @@ A client-side [Horizon](https://playhorizon.dev) mod. On a multiplayer server, g
 - Generated chunks are cached on disk, loading instantly the next time.
 - Nothing is sent back to the server.
 
+## Install
+
+1. Download `client_seed_loader.hmod` from [Releases](https://github.com/dtsivkovski/horizon-client-seedloader/releases).
+2. Copy it into `horizon-native-mods/` in your game folder.
+3. Add `mod.client_seed_loader:true` to `horizon-mods.txt`, beside `options.txt`.
+4. Allow native code when the launcher asks, then let it build.
+
+Native code is **not sandboxed**. Each release works with one exact Horizon build.
+
 ## Use
 
 In chat, on a server:
@@ -19,7 +28,7 @@ In chat, on a server:
 
 Far terrain must be on (Video Settings). Seeds can be numbers or text, just like for world gen.
 
-**Seed check:** servers send a hash of their seed. If yours doesn't match, the mod warns you, then compares a few generated chunks with real ones and tells you whether the terrain matches (this is because some servers may fake the hash).
+**Seed check:** servers send a hash of their seed. If yours doesn't match, the mod compares a few generated chunks with real ones (some servers fake the hash) and warns you only if the terrain differs. Otherwise it stays silent, see `/lodseed status`.
 
 ## Files
 
@@ -42,6 +51,7 @@ cargo horizon-mod check        # fetch the SDK into .horizon/sdk/
 cargo test                     # unit tests (seed, config, terrain compare)
 cargo clippy --all-targets -- -D warnings
 cargo horizon-mod build        # pack target/horizon-mod/client_seed_loader.hmod
+                               # then exits 1 ("not yet supported"): expected with mixins
 
 # Compile against the game and install into an instance, then play it
 horizon-launcher native-build . --instance "<instance>" --trust-native-code

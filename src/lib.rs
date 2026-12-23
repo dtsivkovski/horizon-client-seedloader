@@ -107,7 +107,8 @@ pub fn seed_for(server: &str, level: &str) -> Option<i64> {
 }
 
 /// Starts seeded generation for a level.
-/// - Rebuilds (like toggling a shader pack) reuse same run, so no repeat compare or message.
+/// - Rebuilds (like toggling a shader pack) reuse same run, so no repeat compare.
+/// - Only shows errors in chat, all other info in `/lodseed status`.
 pub fn start(server: &str, level: &str, seed: i64, hash_matches: bool) -> Arc<Run> {
     let mut state = STATE.lock().unwrap();
     if let Some(run) = &state.run
@@ -119,14 +120,6 @@ pub fn start(server: &str, level: &str, seed: i64, hash_matches: bool) -> Arc<Ru
     }
     let run = Arc::new(Run::new(server, level, seed, hash_matches));
     state.run = Some(run.clone());
-    state.outbox.push(if hash_matches {
-        format!("Seed {seed} matches this server. Generating far terrain for {level}.")
-    } else {
-        format!(
-            "Seed {seed} doesn't match this server's seed hash (some servers hide it). \
-             Comparing generated terrain with the server's…"
-        )
-    });
     run
 }
 

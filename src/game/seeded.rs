@@ -54,9 +54,9 @@ pub fn prepare_lod(game: &mut super::Game<'_>) -> ControlFlow<()> {
         return ControlFlow::Continue(());
     }
     if game.lod_level.as_ref().is_some_and(|l| *l != level) {
-        game.clear_lod();
+        game.clear_lod_for_world_entry();
     }
-    if game.lod_source_attempted {
+    if game.lod_source_attempted || game.export_server_calls_blocked() {
         return ControlFlow::Continue(());
     }
     let Some(seed) = client_seed_loader::seed_for(&server, &level) else {
@@ -68,11 +68,16 @@ pub fn prepare_lod(game: &mut super::Game<'_>) -> ControlFlow<()> {
     // Install source same way `prepare_lod` does.
     game.lod_source_attempted = true;
     game.lod_level = Some(level);
-    let lod = horizon_client::lod::Lod::new(source, game.worker_context());
+    let mut lod = horizon_client::lod::Lod::new(source, game.worker_context());
+    // Yields to near terrain while joining.
+    if std::mem::take(&mut game.lod_first_load) {
+        lod.arm_first_load();
+    }
     lod.set_looks(game.streaming.looks, game.streaming.nether_shading);
     lod.set_shader_pack(game.streaming.shader_pack);
     game.lod = Some(lod);
-    game.lod_observe.extend(game.world.chunks.keys().copied());
+    let resident: Vec<_> = game.world.chunks.keys().copied().collect();
+    game.lod_observe_later(resident);
     ControlFlow::Break(())
 }
 

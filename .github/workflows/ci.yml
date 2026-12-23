@@ -50,7 +50,8 @@ jobs:
 
       - name: Build and verify .hmod package
         run: |
-          cargo horizon-mod build
+          # Packs the mod, then fails because only the launcher can compile mixins.
+          cargo horizon-mod build 2> build.err || { cat build.err; grep -q "not yet supported by direct" build.err; }
           cargo horizon-mod check target/horizon-mod/client_seed_loader.hmod
 
       - name: Publish release

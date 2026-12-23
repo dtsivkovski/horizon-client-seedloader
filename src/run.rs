@@ -134,17 +134,12 @@ impl Run {
         check.result = Some((score, pass));
         drop(check);
         let percent = (score * 100.0).round();
-        crate::say(&if pass {
-            format!(
-                "Terrain matches seed {} ({percent}% alike). The server just hides its seed hash.",
-                self.seed
-            )
-        } else {
-            format!(
+        if !pass {
+            crate::say(&format!(
                 "Terrain doesn't match seed {} ({percent}% alike). Check the seed, then run /lodseed set <seed> again.",
                 self.seed
-            )
-        });
+            ));
+        }
     }
 }
 
