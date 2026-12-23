@@ -8,12 +8,15 @@ A client-side [Horizon](https://playhorizon.dev) mod. On a multiplayer server, g
 
 ## Install
 
-1. Download `client_seed_loader.hmod` from [Releases](https://github.com/dtsivkovski/horizon-client-seedloader/releases).
-2. Copy it into `horizon-native-mods/` in your game folder.
-3. Add `mod.client_seed_loader:true` to `horizon-mods.txt`, beside `options.txt`.
-4. Allow native code when the launcher asks, then let it build.
+In the Horizon launcher, open **Mods**, find **Client Seed Loader** and install it.
 
-Native code is **not sandboxed**. Each release works with one exact Horizon build.
+Or by hand:
+
+1. Download `client_seed_loader.hmod` from [Releases](https://github.com/dtsivkovski/horizon-client-seedloader/releases).
+2. Put it in `horizon-native-mods/` in your game folder.
+3. Add `mod.client_seed_loader:true` to `horizon-mods.txt`.
+
+Allow native code if asked. This mod is **not sandboxed**, and each release only works with one Horizon build.
 
 ## Use
 
