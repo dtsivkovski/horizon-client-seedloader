@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - Updated to Horizon build `fe2aeab` (game 26.4.1).
 - Old stored server chunks are checked against the server before far terrain uses them, as Horizon now does.
