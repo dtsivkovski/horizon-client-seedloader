@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="banner.png" alt="Client Seed Loader">
+</p>
+
 # Client Seed Loader
 
 A client-side [Horizon](https://playhorizon.dev) mod. On a multiplayer server, give it the world seed and Horizon's far terrain (LODs) will generate chunks you haven't been to. It's only generated locally from a provided seed, so you can take advantage of Horizon's fast LOD rendering.
