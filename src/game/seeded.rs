@@ -56,7 +56,10 @@ pub fn prepare_lod(game: &mut super::Game<'_>) -> ControlFlow<()> {
     if game.lod_level.as_ref().is_some_and(|l| *l != level) {
         game.clear_lod_for_world_entry();
     }
-    if game.lod_source_attempted || game.export_server_calls_blocked() {
+    if game.lod_cache_invalidated
+        || game.lod_source_attempted
+        || game.export_server_calls_blocked()
+    {
         return ControlFlow::Continue(());
     }
     let Some(seed) = client_seed_loader::seed_for(&server, &level) else {
@@ -113,7 +116,12 @@ fn seeded_source(
         });
         terrain::Bobby::new(dir, decode, game.res.facts())
     });
-    let real = ServerTerrain::with_bobby(real_dir, bobby);
+    // Old kept chunks are held back until the server's agree with them.
+    let real = ServerTerrain::with_bobby_and_validation(
+        real_dir,
+        bobby,
+        remote.session.biome_seed().is_none() && !game.lod_cache_validated,
+    );
 
     // Our cache. Args shift by one to get <server>/<hashed seed>/<seed>/<dimension>.
     let ours = home
@@ -178,6 +186,14 @@ impl LodSource for Seeded {
     /// Redraws tiles once real server chunks arrive.
     fn keeps_observed(&self) -> bool {
         true
+    }
+    /// Kept chunks didn't match the server's, so Horizon drops far terrain.
+    fn invalidated(&self) -> bool {
+        self.real.invalidated()
+    }
+    /// Kept chunks matched, so Horizon rebuilds far terrain to show them.
+    fn validation_accepted(&self) -> bool {
+        self.real.validation_accepted()
     }
 }
 
